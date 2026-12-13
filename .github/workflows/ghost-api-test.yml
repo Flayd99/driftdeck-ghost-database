@@ -14,10 +14,8 @@ jobs:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          persist-credentials: false
+      - name: Clone SHA-256 repository
+        run: git clone --depth 1 --branch main https://github.com/Flayd99/driftdeck-ghost-database.git .
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
